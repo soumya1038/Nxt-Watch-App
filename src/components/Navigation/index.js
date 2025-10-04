@@ -94,7 +94,7 @@ const Navigation = props => (
               </Link>
             </li>
           </ul>
-          <div>
+          <div className="contact-section">
             <p>CONTACT US</p>
             <div className="contact-logo-container">
               <img
@@ -109,7 +109,7 @@ const Navigation = props => (
               />
               <img
                 src="https://assets.ccbp.in/frontend/react-js/nxt-watch-linked-in-logo-img.png"
-                alt="linked in logo"
+                alt="linkedin logo"
                 className="contact-logo"
               />
             </div>

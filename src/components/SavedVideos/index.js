@@ -1,5 +1,5 @@
 import {Component} from 'react'
-import {HiFire} from 'react-icons/hi'
+import {MdPlaylistAdd} from 'react-icons/md'
 
 import NextWatchContext from '../../context/NextWatchContext'
 import Header from '../Header'
@@ -25,56 +25,62 @@ class SavedVideos extends Component {
           console.log(savedVideosList)
           const isEmpty = savedVideosList.length === 0
           return (
-            <SavedVideosBgContainer
-              data-testid="savedVideos"
-              isDarkMode={isDarkMode}
-            >
+            <div className="saved-videos-route-container">
               <Header />
-              <div className="trending-video-container">
+              <div className="saved-videos-video-route-container">
                 <Navigation />
-                {isEmpty && (
-                  <SavedVideosNovideosContainer
-                    isDarkMode={isDarkMode}
-                    className="trending-heading-container"
-                  >
-                    <img
-                      src="https://assets.ccbp.in/frontend/react-js/nxt-watch-no-saved-videos-img.png"
-                      alt="no saved videos"
-                      className="novideos-image"
-                    />
-                    <NovideosHeading isDarkMode={isDarkMode}>
-                      No saved videos found
-                    </NovideosHeading>
-                    <NovideosSubHeading isDarkMode={isDarkMode}>
-                      You can save your videos while watching them
-                    </NovideosSubHeading>
-                  </SavedVideosNovideosContainer>
-                )}
-                {!isEmpty && (
-                  <div className="success-view-container">
-                    <SavedVideosHeadingContainer
+                <SavedVideosBgContainer
+                  data-testid="savedVideos"
+                  isDarkMode={isDarkMode}
+                >
+                  {isEmpty && (
+                    <SavedVideosNovideosContainer
                       isDarkMode={isDarkMode}
                       className="trending-heading-container"
                     >
-                      <SavedVideosHeadingLogoContainer isDarkMode={isDarkMode}>
-                        <HiFire />
-                      </SavedVideosHeadingLogoContainer>
-                      <SavedVideosHeadingTitle isDarkMode={isDarkMode}>
-                        Saved Videos
-                      </SavedVideosHeadingTitle>
-                    </SavedVideosHeadingContainer>
-                    <ul>
-                      {savedVideosList.map(each => (
-                        <TrendingVideoCard
-                          eachVideoDetails={each}
-                          key={each.id}
-                        />
-                      ))}
-                    </ul>
-                  </div>
-                )}
+                      <img
+                        src="https://assets.ccbp.in/frontend/react-js/nxt-watch-no-saved-videos-img.png"
+                        alt="no saved videos"
+                        className="novideos-image"
+                      />
+                      <NovideosHeading isDarkMode={isDarkMode}>
+                        No saved videos found
+                      </NovideosHeading>
+                      <NovideosSubHeading isDarkMode={isDarkMode}>
+                        You can save your videos while watching them
+                      </NovideosSubHeading>
+                    </SavedVideosNovideosContainer>
+                  )}
+                  {!isEmpty && (
+                    <div className="success-saved-videos-view-container">
+                      <SavedVideosHeadingContainer
+                        isDarkMode={isDarkMode}
+                        className="trending-heading-container"
+                      >
+                        <SavedVideosHeadingLogoContainer
+                          isDarkMode={isDarkMode}
+                        >
+                          <MdPlaylistAdd />
+                        </SavedVideosHeadingLogoContainer>
+                        <SavedVideosHeadingTitle isDarkMode={isDarkMode}>
+                          Saved Videos
+                        </SavedVideosHeadingTitle>
+                      </SavedVideosHeadingContainer>
+                      <div style={{padding: '20px'}}>
+                        <ul className="saved-videos-each-video-card-list-container">
+                          {savedVideosList.map(each => (
+                            <TrendingVideoCard
+                              eachVideoDetails={each}
+                              key={each.id}
+                            />
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
+                </SavedVideosBgContainer>
               </div>
-            </SavedVideosBgContainer>
+            </div>
           )
         }}
       </NextWatchContext.Consumer>

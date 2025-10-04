@@ -1,12 +1,27 @@
 .popup-content {
   width: auto;
   background-color: transparent;
-  padding: 0%;
+  padding: 0;
   backdrop-filter: blur(5px);
   border-radius: 10px;
   border: none;
   outline: none;
 }
-.link{
+
+.mobile-menu-popup {
+  width: 100vw !important;
+  height: 100vh !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  padding: 0 !important;
+}
+
+.link {
   text-decoration: none;
+}
+
+.nav-link {
+  text-decoration: none;
+  width: 100%;
+  display: block;
 }

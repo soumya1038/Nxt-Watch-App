@@ -67,7 +67,7 @@ class Gaming extends Component {
         {value => {
           const {isDarkMode} = value
           return (
-            <div className="success-view-container">
+            <div className="success-gaming-view-container">
               <GamingHeadingContainer isDarkMode={isDarkMode}>
                 <GamingHeadingLogoContainer isDarkMode={isDarkMode}>
                   <SiYoutubegaming />
@@ -153,13 +153,15 @@ class Gaming extends Component {
         {value => {
           const {isDarkMode} = value
           return (
-            <GamingBgContainer data-testid="gaming" isDarkMode={isDarkMode}>
+            <div className="gaming-route-container">
               <Header />
-              <div className="trending-video-container">
+              <div className="gaming-video-route-container">
                 <Navigation />
-                {this.renderAllComponents()}
+                <GamingBgContainer data-testid="gaming" isDarkMode={isDarkMode}>
+                  {this.renderAllComponents()}
+                </GamingBgContainer>
               </div>
-            </GamingBgContainer>
+            </div>
           )
         }}
       </NextWatchContext.Consumer>

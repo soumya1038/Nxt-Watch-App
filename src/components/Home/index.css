@@ -1,37 +1,18 @@
 .home-video-container {
   display: flex;
-  padding-left: 20px;
-  padding-right: 20px;
+  min-height: 100vh;
 }
-.home-navigation-container {
-  width: 20%;
-  border: solid;
-}
+
 .home-details-video-container {
-  width: 80%;
-  /* border: solid red; */
-}
-.home-video-list-container {
-  list-style-type: none;
+  flex: 1;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  margin: 0%;
-  padding: 0%;
-  /* border: solid gold; */
+  flex-direction: column;
 }
-.home-success-bg-container {
-  padding-left: 40px;
-  padding-right: 40px;
-  padding-top: 30px;
-  padding-bottom: 40px;
-}
+
 .home-video-search-input-container {
-  margin-top: 30px;
-  margin-bottom: 30px;
-  margin-left: 30px;
+  margin: 30px;
   height: 35px;
-  width: 400px;
+  max-width: 400px;
   display: flex;
   align-items: center;
   outline: none;
@@ -40,26 +21,92 @@
   border-radius: 2px;
 }
 
+.home-success-bg-container {
+  padding: 20px 30px;
+  flex: 1;
+}
+
+.home-video-list-container {
+  list-style-type: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+}
+
 .failure-view-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  min-height: 60vh;
+  padding: 20px;
+  text-align: center;
 }
+
 .failure-view-image {
-  width: 30%;
-  margin-bottom: 10px;
-  margin-top: 10px;
+  width: 100%;
+  max-width: 300px;
+  margin-bottom: 20px;
 }
+
 .retry-button {
   height: 40px;
   width: 90px;
   font-family: Roboto;
-  font-size: 18px;
+  font-size: 14px;
+  font-weight: 500;
   border: none;
   outline: none;
-  border-radius: 3px;
+  border-radius: 4px;
   background-color: #4f46e5;
   color: #ffffff;
   cursor: pointer;
+}
+
+.loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+  .home-video-container {
+    flex-direction: column;
+  }
+  
+  .home-video-search-input-container {
+    margin: 20px;
+    max-width: 100%;
+  }
+  
+  .home-success-bg-container {
+    padding: 15px 20px;
+  }
+  
+  .home-video-list-container {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .failure-view-image {
+    max-width: 250px;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .home-video-search-input-container {
+    margin: 15px;
+  }
+  
+  .home-success-bg-container {
+    padding: 10px 15px;
+  }
+  
+  .failure-view-image {
+    max-width: 200px;
+  }
 }

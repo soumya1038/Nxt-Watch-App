@@ -14,8 +14,14 @@ const TrendingVideoCard = props => (
       const {isDarkMode} = value
 
       const {eachVideoDetails} = props
-      const {id, publishedAt, thumbnailUrl, title, viewCount, channel} =
-        eachVideoDetails
+      const {
+        id,
+        publishedAt,
+        thumbnailUrl,
+        title,
+        viewCount,
+        channel,
+      } = eachVideoDetails
 
       const publishedDate = new Date(publishedAt)
       const currentDate = formatDistanceToNow(
@@ -35,7 +41,7 @@ const TrendingVideoCard = props => (
                 alt="video thumbnail"
                 className="trending-video-card-image"
               />
-              <div>
+              <div className="trending-video-card-content">
                 <TrendingVideoCardTitle isDarkMode={isDarkMode}>
                   {title}
                 </TrendingVideoCardTitle>

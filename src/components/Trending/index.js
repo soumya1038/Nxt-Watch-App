@@ -68,11 +68,8 @@ class Trending extends Component {
         {value => {
           const {isDarkMode} = value
           return (
-            <div className="success-view-container">
-              <TrendingHeadingContainer
-                isDarkMode={isDarkMode}
-                className="trending-heading-container"
-              >
+            <div className="success-trending-view-container">
+              <TrendingHeadingContainer isDarkMode={isDarkMode}>
                 <TrendingHeadingLogoContainer isDarkMode={isDarkMode}>
                   <HiFire />
                 </TrendingHeadingLogoContainer>
@@ -80,11 +77,13 @@ class Trending extends Component {
                   Trending
                 </TrendingHeadingTitle>
               </TrendingHeadingContainer>
-              <ul className="trending-each-video-card-list-container">
-                {trendingVideoList.map(each => (
-                  <TrendingVideoCard eachVideoDetails={each} key={each.id} />
-                ))}
-              </ul>
+              <div>
+                <ul className="trending-each-video-card-list-container">
+                  {trendingVideoList.map(each => (
+                    <TrendingVideoCard eachVideoDetails={each} key={each.id} />
+                  ))}
+                </ul>
+              </div>
             </div>
           )
         }}
@@ -156,13 +155,18 @@ class Trending extends Component {
         {value => {
           const {isDarkMode} = value
           return (
-            <TrendingBgContainer data-testid="trending" isDarkMode={isDarkMode}>
+            <div className="trending-route-container">
               <Header />
-              <div className="trending-video-container">
+              <div className="trending-video-route-container">
                 <Navigation />
-                {this.renderAllComponents()}
+                <TrendingBgContainer
+                  data-testid="trending"
+                  isDarkMode={isDarkMode}
+                >
+                  {this.renderAllComponents()}
+                </TrendingBgContainer>
               </div>
-            </TrendingBgContainer>
+            </div>
           )
         }}
       </NextWatchContext.Consumer>

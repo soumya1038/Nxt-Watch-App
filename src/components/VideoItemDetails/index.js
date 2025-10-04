@@ -18,6 +18,10 @@ import {
   VideoItemDetailsLike,
   VideoItemDetailsDisLike,
   VideoItemDetailsSave,
+  ChannelName,
+  SubscriberCount,
+  VideoDescription,
+  VideoTitle,
 } from './styledComponents'
 
 const videoDetailsRouteApiStatus = {
@@ -85,8 +89,14 @@ class VideoItemDetails extends Component {
         } = value
 
         const {videoDetails} = this.state
-        const {videoUrl, title, viewCount, publishedAt, channel, description} =
-          videoDetails
+        const {
+          videoUrl,
+          title,
+          viewCount,
+          publishedAt,
+          channel,
+          description,
+        } = videoDetails
         const publishedDate = new Date(publishedAt)
         const currentDate = formatDistanceToNow(
           new Date(
@@ -113,59 +123,61 @@ class VideoItemDetails extends Component {
 
         return (
           <div className="videoItemDetails-success-container">
-            <ReactPlayer url={videoUrl} width="100%" height="500px" />
-            <div className="videoItemDetails-success-video">
-              <p>{title}</p>
-              <div>
-                <ul>
-                  <li>
-                    <p>{viewCount} views</p>
-                  </li>
-                  <li>
-                    <hr className="hom-video-card-dot" />
-                  </li>
-                  <li>
-                    <p>{currentDate}</p>
-                  </li>
-                </ul>
-                <ul>
-                  <li>
-                    <VideoItemDetailsLike
-                      type="button"
-                      onClick={onClickLike}
-                      isActiveLike={isActiveLike}
-                    >
-                      <BiLike /> Like
-                    </VideoItemDetailsLike>
-                  </li>
-                  <li>
-                    <VideoItemDetailsDisLike
-                      type="button"
-                      isActiveDisLike={isActiveDisLike}
-                      onClick={onClickDisLike}
-                    >
-                      <BiDislike /> Dislike
-                    </VideoItemDetailsDisLike>
-                  </li>
-                  <li>
-                    <VideoItemDetailsSave
-                      type="button"
-                      isVideoSaved={isVideoSaved}
-                      onClick={onSaveVideo}
-                    >
-                      <MdPlaylistAdd />
-                      {isVideoSaved ? 'Saved' : 'Save'}
-                    </VideoItemDetailsSave>
-                  </li>
-                </ul>
-                <hr />
-                <div>
-                  <img src={channel.profile_image_url} alt="channel logo" />
-                  <div>
-                    <p>{channel.name}</p>
-                    <p>{channel.subscriber_count} subscribers</p>
-                    <p>{description}</p>
-                  </div>
+            <div className="video-player-container">
+              <ReactPlayer url={videoUrl} width="100%" height="100%" controls />
+            </div>
+            <div className="video-details-content">
+              <VideoTitle isDarkMode={value.isDarkMode}>{title}</VideoTitle>
+              <div className="video-stats-actions">
+                <div className="video-stats">
+                  <span className="view-count">{viewCount} views</span>
+                  <span className="dot">•</span>
+                  <span className="published-date">{currentDate} ago</span>
+                </div>
+                <div className="video-actions">
+                  <VideoItemDetailsLike
+                    type="button"
+                    onClick={onClickLike}
+                    isActiveLike={isActiveLike}
+                  >
+                    <BiLike size={20} />
+                    Like
+                  </VideoItemDetailsLike>
+                  <VideoItemDetailsDisLike
+                    type="button"
+                    isActiveDisLike={isActiveDisLike}
+                    onClick={onClickDisLike}
+                  >
+                    <BiDislike size={20} />
+                    Dislike
+                  </VideoItemDetailsDisLike>
+                  <VideoItemDetailsSave
+                    type="button"
+                    isVideoSaved={isVideoSaved}
+                    onClick={onSaveVideo}
+                  >
+                    <MdPlaylistAdd size={20} />
+                    {saveButtonText}
+                  </VideoItemDetailsSave>
+                </div>
+              </div>
+              <hr className="divider" />
+              <div className="channel-info">
+                <img
+                  src={channel.profile_image_url}
+                  alt="channel logo"
+                  className="channel-logo"
+                />
+                <div className="channel-details">
+                  <ChannelName isDarkMode={value.isDarkMode}>
+                    {channel.name}
+                  </ChannelName>
+                  <SubscriberCount isDarkMode={value.isDarkMode}>
+                    {channel.subscriber_count} subscribers
+                  </SubscriberCount>
+                  <VideoDescription isDarkMode={value.isDarkMode}>
+                    {description}
+                  </VideoDescription>
                 </div>
               </div>
             </div>
@@ -239,16 +251,18 @@ class VideoItemDetails extends Component {
         {value => {
           const {isDarkMode} = value
           return (
-            <VideoItemDetailsContainer
-              isDarkMode={isDarkMode}
-              data-testid="videoItemDetails"
-            >
+            <div className="video-item-details-route-container">
               <Header />
-              <div className="video-details-container">
+              <div className="video-item-details-video-route-container">
                 <Navigation />
-                {this.renderAllComponents()}
+                <VideoItemDetailsContainer
+                  isDarkMode={isDarkMode}
+                  data-testid="videoItemDetails"
+                >
+                  {this.renderAllComponents()}
+                </VideoItemDetailsContainer>
               </div>
-            </VideoItemDetailsContainer>
+            </div>
           )
         }}
       </NextWatchContext.Consumer>

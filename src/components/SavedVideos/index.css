@@ -1,21 +1,25 @@
-.trending-video-container {
-  display: flex;
-  padding-left: 20px;
-  padding-right: 20px;
-}
-.success-view-container {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  /* border: solid green; */
-  width: 80%;
-  /* min-height: 100vh; */
+.saved-videos-route-container {
+  width: 100%;
 }
 
-.trending-each-video-card-list-container {
+.saved-videos-video-route-container {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  padding: 0;
+  margin: 0;
+}
+
+.success-saved-videos-view-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.saved-videos-each-video-card-list-container {
   list-style-type: none;
-  margin: 0%;
-  padding: 0%;
+  margin: 0;
+  padding: 0;
 }
 
 .failure-view-container {
@@ -41,5 +45,14 @@
   cursor: pointer;
 }
 .novideos-image {
-  width: 400px;
+  width: 250px;
+  margin-bottom: 20px;
+  
+  @media screen and (min-width: 576px) {
+    width: 300px;
+  }
+  
+  @media screen and (min-width: 768px) {
+    width: 400px;
+  }
 }

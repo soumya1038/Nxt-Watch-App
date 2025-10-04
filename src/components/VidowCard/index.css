@@ -1,79 +1,134 @@
 .each-video-card-container {
-  /* padding: 15px; */
-  /* border: solid; */
-  margin-bottom: 15px;
-  margin-right: 15px;
+  width: 100%;
+  margin-bottom: 0;
 }
+
+.home-video-card-link {
+  text-decoration: none;
+  display: block;
+  width: 100%;
+}
+
 .home-video-card-thumbneil {
-  height: 150px;
-  width: 300px;
-  margin-bottom: 10px;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  margin-bottom: 12px;
+  border-radius: 4px;
 }
+
 .home-video-card-detail-container {
-  /* border: solid greenyellow; */
   display: flex;
   align-items: flex-start;
+  gap: 12px;
 }
+
 .home-video-card-channelUrl {
+  width: 40px;
   height: 40px;
-  margin-right: 5px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
 }
+
 .home-video-card-details-container {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-start;
-  /* border: solid; */
-  padding-top: 0%;
-  width: 250px;
+  flex: 1;
+  min-width: 0;
 }
+
 .hom-video-card-title {
   font-family: Roboto;
-  font-size: 16px;
+  font-size: 14px;
+  font-weight: 500;
   color: #181818;
-  margin-top: 0%;
-  margin-bottom: 5px;
-  /* border: solid; */
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-wrap: break-word;
 }
+
 .homr-video-card-channel-name {
   font-family: Roboto;
-  font-size: 16px;
+  font-size: 13px;
   color: #616e7c;
-  margin-top: 0%;
-  margin-bottom: 5px;
-  /* border: solid; */
+  margin: 0 0 4px 0;
 }
+
 .hom-video-card-channel-details-container {
-  margin: 0%;
-  padding: 0%;
+  margin: 0;
+  padding: 0;
   display: flex;
   align-items: center;
   list-style-type: none;
+  gap: 8px;
 }
+
 .hom-video-card-viewCount {
   font-family: Roboto;
-  font-size: 14px;
+  font-size: 13px;
   color: #616e7c;
-  margin-top: 0%;
-  margin-right: 10px;
+  margin: 0;
   display: flex;
+  align-items: center;
 }
+
+.hom-video-card-viewCount p {
+  margin: 0;
+}
+
 .hom-video-card-dot {
-  border-color: #616e7c;
-  /* border: solid; */
-  border-radius: 100%;
-  margin-left: 10px;
-  /* border: solid;
-  display: flex;
-  align-items: center; */
+  width: 4px;
+  height: 4px;
+  background-color: #616e7c;
+  border-radius: 50%;
+  border: none;
+  margin: 0;
 }
+
 .hom-video-card-currentDate {
-  /* list-style-type: ; */
   font-family: Roboto;
-  font-size: 14px;
+  font-size: 13px;
   color: #616e7c;
-  margin-top: 0%;
+  margin: 0;
 }
-.home-video-card-link {
-  text-decoration: none;
+
+.hom-video-card-currentDate p {
+  margin: 0;
+}
+
+/* Dark theme styles */
+@media (prefers-color-scheme: dark) {
+  .hom-video-card-title {
+    color: #f9f9f9;
+  }
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+  .home-video-card-thumbneil {
+    height: 200px;
+  }
+  
+  .hom-video-card-title {
+    font-size: 16px;
+  }
+  
+  .homr-video-card-channel-name,
+  .hom-video-card-viewCount,
+  .hom-video-card-currentDate {
+    font-size: 14px;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .home-video-card-thumbneil {
+    height: 180px;
+  }
 }

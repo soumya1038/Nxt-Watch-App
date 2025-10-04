@@ -1,25 +1,72 @@
-/* .banner-container {
-  background-image: url('https://assets.ccbp.in/frontend/react-js/nxt-watch-banner-bg.png');
-  background-size: cover;
-  height: 40vh;
-  padding: 30px;
-  display: flex;
-  justify-content: space-between;
-  /* border: solid green; */
-/* }  */
 .banner-website-image {
   height: 35px;
-  /* width: 150px; */
+  margin-bottom: 16px;
 }
+
 .banner-details-container {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  max-width: 400px;
 }
+
+.banner-details-container p {
+  font-family: Roboto;
+  font-size: 18px;
+  color: #181818;
+  margin: 0 0 20px 0;
+  line-height: 1.4;
+}
+
+.banner-details-container button {
+  background-color: transparent;
+  border: 1px solid #181818;
+  color: #181818;
+  font-family: Roboto;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 16px;
+  cursor: pointer;
+  outline: none;
+}
+
 .banner-close-button {
   border: none;
   outline: none;
   cursor: pointer;
   align-self: flex-start;
   background-color: transparent;
+  color: #181818;
+  padding: 4px;
+}
+
+.banner-close-button:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+  .banner-details-container p {
+    font-size: 16px;
+  }
+  
+  .banner-website-image {
+    height: 30px;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .banner-details-container p {
+    font-size: 14px;
+  }
+  
+  .banner-website-image {
+    height: 28px;
+  }
+  
+  .banner-details-container button {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
 }
