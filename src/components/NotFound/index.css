@@ -1,0 +1,15 @@
+.not-found-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 70%;
+}
+
+.not-found-img {
+  width: 400px;
+}
+.notfoundcontainer{
+  display: flex;
+}

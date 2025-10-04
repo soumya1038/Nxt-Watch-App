@@ -1,0 +1,12 @@
+.popup-content {
+  width: auto;
+  background-color: transparent;
+  padding: 0%;
+  backdrop-filter: blur(5px);
+  border-radius: 10px;
+  border: none;
+  outline: none;
+}
+.link{
+  text-decoration: none;
+}

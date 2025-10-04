@@ -1,0 +1,33 @@
+.gaming-videoCard-li-container {
+  margin: 0%;
+  padding: 0%;
+  margin-right: 20px;
+  margin-bottom: 30px;
+  border-radius: 10px;
+  /* border: solid yellow; */
+}
+.gaming-videoCard-details-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  border-radius: 10px;
+  /* border: solid 1px green; */
+}
+.gaming-videoCard-image {
+  height: 320px;
+  width: 230px;
+  margin-bottom: 10px;
+}
+.gaming-Watching {
+  font-family: Roboto;
+  font-size: 16px;
+  /* font-weight: 700; */
+  color: #616e7c;
+  margin-bottom: 20px;
+  margin-top: 0%;
+  /* border: solid 1px; */
+}
+.nav-link {
+  text-decoration: none;
+}

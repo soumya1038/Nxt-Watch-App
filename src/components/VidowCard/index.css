@@ -1,0 +1,79 @@
+.each-video-card-container {
+  /* padding: 15px; */
+  /* border: solid; */
+  margin-bottom: 15px;
+  margin-right: 15px;
+}
+.home-video-card-thumbneil {
+  height: 150px;
+  width: 300px;
+  margin-bottom: 10px;
+}
+.home-video-card-detail-container {
+  /* border: solid greenyellow; */
+  display: flex;
+  align-items: flex-start;
+}
+.home-video-card-channelUrl {
+  height: 40px;
+  margin-right: 5px;
+}
+.home-video-card-details-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  /* border: solid; */
+  padding-top: 0%;
+  width: 250px;
+}
+.hom-video-card-title {
+  font-family: Roboto;
+  font-size: 16px;
+  color: #181818;
+  margin-top: 0%;
+  margin-bottom: 5px;
+  /* border: solid; */
+}
+.homr-video-card-channel-name {
+  font-family: Roboto;
+  font-size: 16px;
+  color: #616e7c;
+  margin-top: 0%;
+  margin-bottom: 5px;
+  /* border: solid; */
+}
+.hom-video-card-channel-details-container {
+  margin: 0%;
+  padding: 0%;
+  display: flex;
+  align-items: center;
+  list-style-type: none;
+}
+.hom-video-card-viewCount {
+  font-family: Roboto;
+  font-size: 14px;
+  color: #616e7c;
+  margin-top: 0%;
+  margin-right: 10px;
+  display: flex;
+}
+.hom-video-card-dot {
+  border-color: #616e7c;
+  /* border: solid; */
+  border-radius: 100%;
+  margin-left: 10px;
+  /* border: solid;
+  display: flex;
+  align-items: center; */
+}
+.hom-video-card-currentDate {
+  /* list-style-type: ; */
+  font-family: Roboto;
+  font-size: 14px;
+  color: #616e7c;
+  margin-top: 0%;
+}
+.home-video-card-link {
+  text-decoration: none;
+}
